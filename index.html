@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>I'm Sorry, Hanoonty 💗</title>
+
+<!-- ===================== FONTS ===================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,700&family=Caveat:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   ROOT TOKENS
+   ===================================================================== */
+:root{
+  --cream:        #fff7f9;
+  --pink-pale:    #ffe6ee;
+  --pink-soft:    #ffc6dc;
+  --pink-mid:     #ffaecb;
+  --pink-deep:    #b3306f;     /* headline maroon-pink */
+  --pink-deeper:  #8a2257;
+  --blue-script:  #4d6fe0;     /* "Hanoonty" blue */
+  --gold-glow:    #fff1d8;
+  --glass:        rgba(255,255,255,0.45);
+  --glass-edge:   rgba(255,255,255,0.75);
+  --shadow-pink:  rgba(214,87,142,0.28);
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:'Quicksand', sans-serif;
+  min-height:100vh;
+  position:relative;
+  cursor: default;
+  /* prevent accidental text selection while clicking for the flower burst */
+  user-select:none;
+}
+
+/* =====================================================================
+   ANIMATED BACKGROUND — soft glowing gradients drifting slowly
+   ===================================================================== */
+.bg-layer{
+  position:fixed;
+  top:-20%; left:-20%;
+  width:140%; height:140%;
+  z-index:-3;
+  background:
+    radial-gradient(circle at 20% 25%, var(--gold-glow) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, var(--pink-soft) 0%, transparent 45%),
+    radial-gradient(circle at 30% 80%, var(--pink-mid) 0%, transparent 45%),
+    radial-gradient(circle at 75% 75%, var(--pink-pale) 0%, transparent 50%),
+    linear-gradient(135deg, var(--cream) 0%, var(--pink-pale) 100%);
+  background-size: 200% 200%, 200% 200%, 200% 200%, 200% 200%, 100% 100%;
+  animation: bgDrift 28s ease-in-out infinite alternate;
+  filter: blur(10px);
+}
+
+@keyframes bgDrift{
+  0%   { background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 0 0; }
+  50%  { background-position: 30% 20%, 70% 30%, 25% 75%, 80% 70%, 0 0; }
+  100% { background-position: 10% 40%, 90% 10%, 40% 90%, 60% 60%, 0 0; }
+}
+
+/* faint sparkle layer */
+.sparkle-layer{
+  position:fixed; inset:0; z-index:-2; pointer-events:none;
+}
+.sparkle{
+  position:absolute;
+  width:4px; height:4px;
+  background: radial-gradient(circle, #fff 0%, rgba(255,255,255,0) 70%);
+  border-radius:50%;
+  opacity:0;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%, 100% { opacity:0; transform:scale(0.4); }
+  50%      { opacity:1; transform:scale(1.4); }
+}
+
+/* =====================================================================
+   STAGE — the main viewport stage that holds everything
+   ===================================================================== */
+.stage{
+  position:relative;
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 40px 20px;
+  overflow:hidden;
+}
+
+/* =====================================================================
+   FLOATING WRAPPER — generic gentle bob used on nearly everything
+   ===================================================================== */
+.floaty{
+  animation: floatY 6s ease-in-out infinite;
+  will-change: transform;
+}
+.floaty.slow   { animation-duration: 9s; }
+.floaty.fast   { animation-duration: 4s; }
+.floaty.delay1 { animation-delay: .5s; }
+.floaty.delay2 { animation-delay: 1.2s; }
+.floaty.delay3 { animation-delay: 2s; }
+
+@keyframes floatY{
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%     { transform: translateY(-16px) rotate(2deg); }
+}
+
+@keyframes floatYInv{
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%     { transform: translateY(14px) rotate(-2deg); }
+}
+
+/* gentle wiggle/rotate for stickers */
+.wiggle{ animation: wiggle 5s ease-in-out infinite; }
+@keyframes wiggle{
+  0%,100% { transform: rotate(-4deg); }
+  50%     { transform: rotate(4deg); }
+}
+
+/* =====================================================================
+   MAIN CARD — glassmorphism behind the central photo
+   ===================================================================== */
+.card-wrap{
+  position:relative;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  max-width: 520px;
+  width:100%;
+  opacity:0;
+  transform: translateY(40px) scale(.92);
+  animation: heroIn 1.2s cubic-bezier(.22,1,.36,1) .15s forwards;
+}
+
+@keyframes heroIn{
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+
+/* headline */
+.title{
+  font-family:'Playfair Display', serif;
+  font-weight:700;
+  font-style:italic;
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  color: var(--pink-deep);
+  text-shadow: 0 4px 18px var(--shadow-pink);
+  margin: 0 0 6px 0;
+  letter-spacing: 1px;
+}
+
+/* handwriting line */
+.subtitle{
+  font-family:'Caveat', cursive;
+  font-weight:700;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  color: var(--blue-script);
+  margin: 0 0 18px 0;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* the typewriter/handwriting reveal */
+.handwrite-text{
+  display:inline-block;
+  overflow:hidden;
+  white-space:nowrap;
+  border-right: 3px solid var(--blue-script);
+  animation:
+    typeWrite 1.8s steps(8,end) .6s forwards,
+    caretBlink .8s step-end infinite;
+  width:0;
+}
+@keyframes typeWrite{
+  from{ width:0; }
+  to{ width: 8.2ch; }
+}
+@keyframes caretBlink{
+  50%{ border-color: transparent; }
+}
+.subtitle .heart-emoji{
+  display:inline-block;
+  animation: heartBeat 1.3s ease-in-out infinite;
+  animation-delay: 2.4s;
+}
+@keyframes heartBeat{
+  0%,100% { transform: scale(1); }
+  15%     { transform: scale(1.25); }
+  30%     { transform: scale(0.95); }
+  45%     { transform: scale(1.18); }
+  60%     { transform: scale(1); }
+}
+
+/* the glass card holding the photo */
+.glass-card{
+  position:relative;
+  padding: 18px;
+  border-radius: 32px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    0 8px 32px var(--shadow-pink),
+    inset 0 1px 1px rgba(255,255,255,0.6);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  animation: cardSway 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes cardSway{
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  25%     { transform: translateY(-6px) rotate(-1deg); }
+  50%     { transform: translateY(0) rotate(0deg); }
+  75%     { transform: translateY(-4px) rotate(1deg); }
+}
+
+.glass-card img{
+  display:block;
+  width: min(78vw, 360px);
+  height: auto;
+  border-radius: 22px;
+  box-shadow: 0 6px 24px rgba(179,48,111,0.25);
+  animation: photoBob 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes photoBob{
+  0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+  30%     { transform: translateY(-8px) rotate(-1.4deg) scale(1.01); }
+  60%     { transform: translateY(4px) rotate(1.2deg) scale(1); }
+}
+
+/* a soft glow ring pulsing behind the card */
+.glass-card::before{
+  content:'';
+  position:absolute;
+  inset:-18px;
+  border-radius: 40px;
+  background: radial-gradient(circle, var(--pink-soft) 0%, transparent 70%);
+  filter: blur(28px);
+  z-index:-1;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100% { opacity:.55; transform:scale(1); }
+  50%     { opacity:.9;  transform:scale(1.08); }
+}
+
+/* small caption under the photo */
+.caption{
+  margin-top: 16px;
+  font-size: clamp(.95rem, 2.4vw, 1.15rem);
+  color: var(--pink-deeper);
+  font-weight: 600;
+  letter-spacing:.5px;
+  opacity:0;
+  animation: fadeUp 1s ease-out 1.4s forwards;
+}
+@keyframes fadeUp{
+  to{ opacity:1; }
+}
+
+/* =====================================================================
+   DECORATIVE ELEMENTS — positioned around the stage
+   ===================================================================== */
+.deco{
+  position:absolute;
+  font-size: 2.6rem;
+  user-select:none;
+  filter: drop-shadow(0 6px 14px rgba(179,48,111,0.18));
+  transition: transform .35s ease;
+  z-index:4;
+}
+.deco:hover{
+  transform: scale(1.25) rotate(8deg) !important;
+  filter: drop-shadow(0 10px 20px rgba(179,48,111,0.3));
+}
+
+/* opening entrance for decorations */
+.deco{
+  opacity:0;
+  animation-fill-mode: forwards;
+}
+.deco.in{
+  animation:
+    decoIn .9s cubic-bezier(.22,1,.36,1) forwards,
+    var(--idle-anim, floatY) var(--idle-dur, 6s) ease-in-out infinite;
+  animation-delay: var(--in-delay, 0s), var(--in-delay, 0s);
+}
+@keyframes decoIn{
+  from{ opacity:0; transform: translateY(-30px) scale(.6) rotate(-15deg); }
+  to  { opacity:1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+/* positions — tuned roughly after the reference image, responsive via vw/vh + clamp */
+.deco-pin     { top: 4%;  left: 4%;  font-size: clamp(1.8rem,5vw,2.8rem); --idle-anim: wiggle; --idle-dur: 4.5s; --in-delay:.1s; }
+.deco-lily    { top: 3%;  right: 4%; font-size: clamp(2.2rem,6vw,3.4rem); --idle-anim: floatY; --idle-dur: 6.5s; --in-delay:.25s; }
+.deco-kitten  { top: 24%; right: 6%; font-size: clamp(2rem,5.5vw,3rem);   --idle-anim: floatYInv; --idle-dur: 5s; --in-delay:.4s; }
+.deco-hug     { bottom: 6%; left: 4%; font-size: clamp(2rem,5.5vw,3.1rem); --idle-anim: wiggle; --idle-dur: 5.5s; --in-delay:.55s; }
+.deco-grumpy  { bottom: 4%; right: 4%; --in-delay:.7s; }
+.deco-rose1   { top: 38%; left: 3%;  font-size: clamp(1.6rem,4.5vw,2.4rem); --idle-anim: floatY; --idle-dur: 7s; --in-delay:.85s; }
+.deco-rose2   { bottom: 26%; right: 8%; font-size: clamp(1.6rem,4.5vw,2.2rem); --idle-anim: floatYInv; --idle-dur: 6s; --in-delay:1s; }
+.deco-tulip   { bottom: 14%; left: 14%; font-size: clamp(1.6rem,4.5vw,2.3rem); --idle-anim: wiggle; --idle-dur: 4.8s; --in-delay:1.15s; }
+
+/* grumpy cat — separate so we can layer the blink overlay */
+.grumpy-wrap{
+  position:relative;
+  display:inline-block;
+  animation: floatY 6.5s ease-in-out infinite;
+}
+.grumpy-face{ font-size: clamp(2.4rem,7vw,3.8rem); display:block; }
+.grumpy-flower{
+  position:absolute;
+  top:-6px; right:-10px;
+  font-size: 1.3rem;
+  animation: wiggle 4s ease-in-out infinite;
+}
+/* blink effect: squish vertically very briefly, periodically */
+.grumpy-face.blink{
+  animation: catBlink .22s ease-in-out;
+}
+@keyframes catBlink{
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(0.1); }
+}
+
+/* =====================================================================
+   FALLING PETALS
+   ===================================================================== */
+.petal{
+  position: fixed;
+  top: -10%;
+  pointer-events:none;
+  z-index: 3;
+  will-change: transform, opacity;
+  animation-name: petalFall, petalSway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: 1, infinite;
+}
+@keyframes petalFall{
+  to{ transform: translateY(115vh); opacity: .9; }
+}
+@keyframes petalSway{
+  0%,100% { margin-left: 0px; }
+  50%     { margin-left: 60px; }
+}
+
+/* =====================================================================
+   FLOATING HEARTS (appear / disappear)
+   ===================================================================== */
+.float-heart{
+  position: fixed;
+  pointer-events:none;
+  z-index: 3;
+  color: var(--pink-mid);
+  opacity:0;
+  animation: heartFloat 6s ease-in-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes heartFloat{
+  0%   { opacity:0; transform: translateY(0) scale(.6); }
+  15%  { opacity:.85; }
+  50%  { opacity:.9; transform: translateY(-90px) scale(1.05); }
+  85%  { opacity:.4; }
+  100% { opacity:0; transform: translateY(-180px) scale(.8); }
+}
+
+/* =====================================================================
+   CLICK BURST (flower explosion)
+   ===================================================================== */
+.burst-piece{
+  position: fixed;
+  pointer-events:none;
+  z-index: 50;
+  font-size: 1.4rem;
+  animation: burstOut .9s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes burstOut{
+  0%   { opacity:1; transform: translate(0,0) scale(.4) rotate(0deg); }
+  100% { opacity:0; transform: translate(var(--bx), var(--by)) scale(1.1) rotate(var(--br)); }
+}
+
+/* =====================================================================
+   MUSIC TOGGLE BUTTON
+   ===================================================================== */
+.music-btn{
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 60;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px var(--shadow-pink);
+  display:flex; align-items:center; justify-content:center;
+  font-size: 1.4rem;
+  cursor:pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+  animation: floatY 8s ease-in-out infinite;
+}
+.music-btn:hover{
+  transform: scale(1.12) rotate(-6deg);
+  box-shadow: 0 6px 20px var(--shadow-pink);
+}
+.music-btn:active{ transform: scale(.95); }
+
+/* =====================================================================
+   RESPONSIVE TWEAKS
+   ===================================================================== */
+@media (max-width: 640px){
+  .deco{ font-size: 1.9rem; }
+  .stage{ padding: 24px 12px; }
+  .deco-pin     { top: 2%; left: 3%; }
+  .deco-lily    { top: 2%; right: 3%; }
+  .deco-kitten  { top: 18%; right: 3%; }
+  .deco-rose1   { display:none; } /* declutter tiny screens */
+  .deco-tulip   { left: 6%; bottom: 10%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== BACKGROUND LAYERS ===================== -->
+<div class="bg-layer"></div>
+<div class="sparkle-layer" id="sparkleLayer"></div>
+
+<!-- ===================== MUSIC TOGGLE ===================== -->
+<button class="music-btn" id="musicBtn" title="Toggle background music" aria-label="Toggle music">🔇</button>
+<audio id="bgMusic" loop>
+  <!-- Add your own track here, e.g.: <source src="love-song.mp3" type="audio/mpeg"> -->
+</audio>
+
+<!-- ===================== MAIN STAGE ===================== -->
+<div class="stage" id="stage">
+
+  <!-- decorative elements (positioned absolutely around the stage) -->
+  <div class="deco deco-pin"    data-depth="20">🧷❤️</div>
+  <div class="deco deco-lily"   data-depth="30">🌸</div>
+  <div class="deco deco-kitten" data-depth="25">🐱</div>
+  <div class="deco deco-hug"    data-depth="18">💞</div>
+  <div class="deco deco-rose1"  data-depth="15">🌹</div>
+  <div class="deco deco-rose2"  data-depth="22">🌷</div>
+  <div class="deco deco-tulip"  data-depth="12">💐</div>
+
+  <div class="deco deco-grumpy" data-depth="35">
+    <div class="grumpy-wrap">
+      <span class="grumpy-face" id="grumpyFace">😾</span>
+      <span class="grumpy-flower">🌸</span>
+    </div>
+  </div>
+
+  <!-- main hero content -->
+  <div class="card-wrap" data-depth="6">
+    <h1 class="title floaty slow">I'm sorry baby</h1>
+    <p class="subtitle">
+      <span class="handwrite-text">Hanoonty</span>
+      <span class="heart-emoji">❤️</span>
+    </p>
+
+    <div class="glass-card">
+      <img src="cat.jpg" alt="A sweet kitten holding bouquets of flowers" />
+    </div>
+
+    <p class="caption floaty delay2">made with love, just for you 🌷</p>
+  </div>
+
+</div>
+
+<!-- ===================== SCRIPT ===================== -->
+<script>
+/* =====================================================================
+   SPARKLES — scatter a handful of twinkling dots across the screen
+   ===================================================================== */
+(function createSparkles(){
+  const layer = document.getElementById('sparkleLayer');
+  const total = 28;
+  for(let i=0;i<total;i++){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top  = Math.random()*100 + 'vh';
+    s.style.animationDelay = (Math.random()*4) + 's';
+    s.style.animationDuration = (2.5 + Math.random()*3) + 's';
+    layer.appendChild(s);
+  }
+})();
+
+/* =====================================================================
+   PARALLAX — elements with [data-depth] drift gently with the mouse
+   ===================================================================== */
+(function parallax(){
+  const items = document.querySelectorAll('[data-depth]');
+  let targetX = 0, targetY = 0, curX = 0, curY = 0;
+
+  window.addEventListener('mousemove', (e)=>{
+    targetX = (e.clientX / window.innerWidth  - 0.5);
+    targetY = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  // gentle touch support
+  window.addEventListener('touchmove', (e)=>{
+    const t = e.touches[0];
+    if(!t) return;
+    targetX = (t.clientX / window.innerWidth  - 0.5);
+    targetY = (t.clientY / window.innerHeight - 0.5);
+  }, {passive:true});
+
+  function animate(){
+    // smooth easing toward target
+    curX += (targetX - curX) * 0.06;
+    curY += (targetY - curY) * 0.06;
+
+    items.forEach(el=>{
+      const depth = parseFloat(el.dataset.depth) || 10;
+      const x = curX * depth;
+      const y = curY * depth;
+      el.style.setProperty('--parallax-transform', `translate(${x}px, ${y}px)`);
+      el.style.translate = `${x}px ${y}px`;
+    });
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* =====================================================================
+   FALLING PETALS — lilies, sakura, roses, continuously
+   ===================================================================== */
+(function fallingPetals(){
+  const petals = ['🌸','🌷','🌺','🏵️','💮'];
+  const colors = null; // emojis carry their own color
+
+  function spawnPetal(){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petals[Math.floor(Math.random()*petals.length)];
+
+    const size = 14 + Math.random()*22;
+    const duration = 8 + Math.random()*8;
+    const swayDuration = 2 + Math.random()*2;
+    const startLeft = Math.random()*100;
+    const rotate = Math.random()*360;
+
+    p.style.left = startLeft + 'vw';
+    p.style.fontSize = size + 'px';
+    p.style.opacity = (0.5 + Math.random()*0.5).toFixed(2);
+    p.style.transform = `rotate(${rotate}deg)`;
+    p.style.animationDuration = `${duration}s, ${swayDuration}s`;
+
+    document.body.appendChild(p);
+
+    // clean up after it finishes falling
+    setTimeout(()=> p.remove(), duration*1000 + 200);
+  }
+
+  // steady stream of petals
+  setInterval(spawnPetal, 450);
+  // a little initial burst so it doesn't feel empty on load
+  for(let i=0;i<6;i++) setTimeout(spawnPetal, i*200);
+})();
+
+/* =====================================================================
+   FLOATING HEARTS — appear & disappear softly around the page
+   ===================================================================== */
+(function floatingHearts(){
+  const hearts = ['❤️','💗','💕','💖','💞'];
+
+  function spawnHeart(){
+    const h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+
+    const size = 16 + Math.random()*26;
+    h.style.fontSize = size + 'px';
+    h.style.left = (Math.random()*90 + 2) + 'vw';
+    h.style.top  = (Math.random()*70 + 15) + 'vh';
+    h.style.animationDuration = (5 + Math.random()*3) + 's';
+
+    document.body.appendChild(h);
+    setTimeout(()=> h.remove(), 8500);
+  }
+
+  setInterval(spawnHeart, 1400);
+})();
+
+/* =====================================================================
+   CLICK / TAP — magical flower explosion
+   ===================================================================== */
+(function clickBurst(){
+  const pieces = ['🌸','🌷','💗','✨','🌺','💖','🌼'];
+
+  document.addEventListener('click', (e)=>{
+    const count = 10;
+    for(let i=0;i<count;i++){
+      const el = document.createElement('div');
+      el.className = 'burst-piece';
+      el.textContent = pieces[Math.floor(Math.random()*pieces.length)];
+
+      const angle = (Math.PI*2 * i)/count + (Math.random()*0.6 - 0.3);
+      const distance = 60 + Math.random()*90;
+      const bx = Math.cos(angle)*distance;
+      const by = Math.sin(angle)*distance;
+      const br = (Math.random()*360 - 180) + 'deg';
+
+      el.style.left = e.clientX + 'px';
+      el.style.top  = e.clientY + 'px';
+      el.style.setProperty('--bx', bx+'px');
+      el.style.setProperty('--by', by+'px');
+      el.style.setProperty('--br', br);
+      el.style.fontSize = (14 + Math.random()*16) + 'px';
+
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(), 950);
+    }
+  });
+})();
+
+/* =====================================================================
+   ENTRANCE — reveal decorative elements with a staggered pop-in
+   ===================================================================== */
+(function revealDecor(){
+  const decos = document.querySelectorAll('.deco');
+  decos.forEach(d=> d.classList.add('in'));
+})();
+
+/* =====================================================================
+   GRUMPY CAT — occasional blink
+   ===================================================================== */
+(function grumpyBlink(){
+  const face = document.getElementById('grumpyFace');
+  function blink(){
+    face.classList.add('blink');
+    setTimeout(()=> face.classList.remove('blink'), 220);
+    // next blink in 3-7 seconds
+    setTimeout(blink, 3000 + Math.random()*4000);
+  }
+  setTimeout(blink, 2500);
+})();
+
+/* =====================================================================
+   MUSIC TOGGLE — disabled by default, graceful if no source provided
+   ===================================================================== */
+(function musicToggle(){
+  const btn = document.getElementById('musicBtn');
+  const audio = document.getElementById('bgMusic');
+  let playing = false;
+
+  btn.addEventListener('click', (e)=>{
+    e.stopPropagation(); // don't also trigger the flower burst oddly under the button
+    if(!playing){
+      audio.play().then(()=>{
+        playing = true;
+        btn.textContent = '🔊';
+      }).catch(()=>{
+        // no audio source provided / blocked — just toggle the icon as a visual state
+        playing = true;
+        btn.textContent = '🔊';
+      });
+    } else {
+      audio.pause();
+      playing = false;
+      btn.textContent = '🔇';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
